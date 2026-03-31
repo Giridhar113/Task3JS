@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Calculation & Events</title>
+    <style>
+        body { font-family: sans-serif; padding: 30px; background-color: #f4f4f4; text-align: center; }
+        
+        /* Using your color preferences */
+        h1 { color: blueviolet; }
+        #output { color: brown; margin-top: 20px; display: flex; justify-content: center; gap: 10px; }
+
+        .box { 
+            background: white; 
+            padding: 20px; 
+            border-radius: 10px; 
+            border: 2px solid blueviolet;
+            box-shadow: 4px 4px 15px rgba(0,0,0,0.1);
+            width: 200px;
+        }
+
+        input { padding: 10px; border-radius: 5px; border: 1px solid #ccc; width: 100px; }
+        button { 
+            padding: 10px 20px; 
+            background-color: blueviolet; 
+            color: white; 
+            border: none; 
+            border-radius: 5px; 
+            cursor: pointer;
+        }
+        button:hover { background-color: #7a32cc; }
+    </style>
+</head>
+<body>
+
+    <h1>Math Function Explorer</h1>
+    
+    <input type="number" id="numInput" placeholder="Enter a number" value="5">
+    <button id="calcBtn">Calculate Now</button>
+
+    <div id="output">
+        </div>
+
+    <script>
+        // 1. Function Expression for Calculation
+        const getMathResult = function(n, type) {
+            if (type === 'square') return n * n;
+            if (type === 'cube') return n * n * n;
+        };
+
+        // 2. Select DOM elements
+        const btn = document.getElementById("calcBtn");
+        const input = document.getElementById("numInput");
+        const output = document.getElementById("output");
+
+        // 3. Event Listener (The Trigger)
+        btn.addEventListener("click", function() {
+            const val = Number(input.value);
+            const squareVal = getMathResult(val, 'square');
+            const cubeVal = getMathResult(val, 'cube');
+
+            // 4. Update the DOM
+            output.innerHTML = `
+                <div class="box">
+                    <b>Square</b><br>
+                    ${val}² = ${squareVal}
+                </div>
+                <div class="box">
+                    <b>Cube</b><br>
+                    ${val}³ = ${cubeVal}
+                </div>
+            `;
+        });
+
+        // 5. IIFE to show an initial calculation on load
+        (function() {
+            btn.click(); 
+        })();
+    </script>
+
+</body>
+</html>
